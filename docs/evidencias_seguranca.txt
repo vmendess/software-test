@@ -1,0 +1,141 @@
+============================= test session starts =============================
+platform win32 -- Python 3.14.3, pytest-9.0.3, pluggy-1.6.0 -- C:\Users\Vini\OneDrive - SempreUniNassau\Área de Trabalho\P0912_ECOMMERCE Araujo\P0912_ECOMMERCE\.venv\Scripts\python.exe
+rootdir: C:\Users\Vini\OneDrive - SempreUniNassau\Área de Trabalho\P0912_ECOMMERCE Araujo\P0912_ECOMMERCE
+configfile: pyproject.toml
+plugins: anyio-4.13.0, asyncio-1.3.0
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 28 items
+
+tests/security/test_autenticacao_jwt.py::TestValidacaoDeToken::test_token_aleatorio_invalido_e_rejeitado PASSED [  3%]
+tests/security/test_autenticacao_jwt.py::TestValidacaoDeToken::test_header_sem_esquema_bearer_e_rejeitado PASSED [  7%]
+tests/security/test_autenticacao_jwt.py::TestValidacaoDeToken::test_token_forjado_com_outro_segredo_e_rejeitado PASSED [ 10%]
+tests/security/test_autenticacao_jwt.py::TestForcaDoSegredoJWT::test_segredo_jwt_nao_deve_ser_valor_fraco FAILED [ 14%]
+tests/security/test_autenticacao_jwt.py::TestForcaDoSegredoJWT::test_token_forjado_com_segredo_default_nao_e_aceito FAILED [ 17%]
+tests/security/test_controle_de_acesso.py::TestControleDeAcessoPedidos::test_listar_pedidos_retorna_apenas_do_proprio_usuario PASSED [ 21%]
+tests/security/test_controle_de_acesso.py::TestControleDeAcessoPedidos::test_consultar_pedido_proprio_funciona PASSED [ 25%]
+tests/security/test_controle_de_acesso.py::TestControleDeAcessoPedidos::test_consultar_pedido_de_outro_usuario_deve_retornar_404 FAILED [ 28%]
+tests/security/test_controle_de_acesso.py::TestAutenticacaoObrigatoria::test_rota_protegida_sem_token_retorna_401[get-/api/me] PASSED [ 32%]
+tests/security/test_controle_de_acesso.py::TestAutenticacaoObrigatoria::test_rota_protegida_sem_token_retorna_401[get-/api/pedidos] PASSED [ 35%]
+tests/security/test_controle_de_acesso.py::TestAutenticacaoObrigatoria::test_rota_protegida_sem_token_retorna_401[get-/api/carrinho] PASSED [ 39%]
+tests/security/test_controle_de_acesso.py::TestAutenticacaoObrigatoria::test_rota_protegida_sem_token_retorna_401[post-/api/checkout] PASSED [ 42%]
+tests/security/test_cookie_sessao.py::TestSegurancaDoCookieDeSessao::test_cookie_e_httponly PASSED [ 46%]
+tests/security/test_cookie_sessao.py::TestSegurancaDoCookieDeSessao::test_cookie_tem_samesite PASSED [ 50%]
+tests/security/test_cookie_sessao.py::TestSegurancaDoCookieDeSessao::test_cookie_deve_ter_flag_secure FAILED [ 53%]
+tests/security/test_exposicao_dados.py::TestExposicaoDeDadosDePedido::test_resposta_de_pedido_nao_expoe_usuario_id FAILED [ 57%]
+tests/security/test_hardening_entrada.py::TestResistenciaAInjecao::test_login_resiste_a_sql_injection PASSED [ 60%]
+tests/security/test_hardening_entrada.py::TestResistenciaAInjecao::test_entrada_com_script_nao_e_refletida PASSED [ 64%]
+tests/security/test_hardening_entrada.py::TestEnumeracaoEHeaders::test_login_nao_permite_enumeracao_de_usuario PASSED [ 67%]
+tests/security/test_hardening_entrada.py::TestEnumeracaoEHeaders::test_resposta_deve_ter_cabecalho_x_content_type_options FAILED [ 71%]
+tests/security/test_manipulacao_preco.py::TestValidacaoDeDescontoNoDominio::test_desconto_acima_de_100_deve_ser_rejeitado FAILED [ 75%]
+tests/security/test_manipulacao_preco.py::TestValidacaoDeDescontoNoDominio::test_desconto_negativo_deve_ser_rejeitado FAILED [ 78%]
+tests/security/test_manipulacao_preco.py::TestValidacaoDeDescontoNoDominio::test_desconto_de_100_nao_deve_zerar_compra_sem_validacao FAILED [ 82%]
+tests/security/test_manipulacao_preco.py::TestManipulacaoDeDescontoViaAPI::test_endpoint_total_rejeita_desconto_acima_de_100 FAILED [ 85%]
+tests/security/test_protecao_senha.py::TestArmazenamentoDeSenha::test_senha_nao_e_armazenada_em_texto_puro PASSED [ 89%]
+tests/security/test_protecao_senha.py::TestArmazenamentoDeSenha::test_senha_e_armazenada_com_bcrypt PASSED [ 92%]
+tests/security/test_protecao_senha.py::TestArmazenamentoDeSenha::test_hash_armazenado_verifica_a_senha_correta PASSED [ 96%]
+tests/security/test_rate_limit.py::TestProtecaoContraForcaBruta::test_login_deve_limitar_tentativas_repetidas FAILED [100%]
+
+================================== FAILURES ===================================
+_______ TestForcaDoSegredoJWT.test_segredo_jwt_nao_deve_ser_valor_fraco _______
+tests\security\test_autenticacao_jwt.py:102: in test_segredo_jwt_nao_deve_ser_valor_fraco
+    assert segredo not in SEGREDOS_FRACOS, (
+E   AssertionError: JWT_SECRET é um valor fraco conhecido: 'secret'
+E   assert 'secret' not in {'123456', 'changeme', 'jwt', 'password', 'secret'}
+__ TestForcaDoSegredoJWT.test_token_forjado_com_segredo_default_nao_e_aceito __
+tests\security\test_autenticacao_jwt.py:136: in test_token_forjado_com_segredo_default_nao_e_aceito
+    assert resposta.status_code == 401, (
+E   AssertionError: Token forjado com o segredo default 'secret' foi ACEITO — qualquer conta é assumível.
+E   assert 200 == 401
+E    +  where 200 = <Response [200 OK]>.status_code
+_ TestControleDeAcessoPedidos.test_consultar_pedido_de_outro_usuario_deve_retornar_404 _
+tests\security\test_controle_de_acesso.py:103: in test_consultar_pedido_de_outro_usuario_deve_retornar_404
+    assert resposta.status_code == 404, (
+E   AssertionError: IDOR: pedido de outro usuário foi exposto (status=200)
+E   assert 200 == 404
+E    +  where 200 = <Response [200 OK]>.status_code
+_______ TestSegurancaDoCookieDeSessao.test_cookie_deve_ter_flag_secure ________
+tests\security\test_cookie_sessao.py:74: in test_cookie_deve_ter_flag_secure
+    assert "secure" in set_cookie, (
+E   AssertionError: Cookie de sessão sem a flag Secure: access_token=eyjhbgcioijiuzi1niisinr5cci6ikpxvcj9.eyjzdwiioiixiiwiawf0ijoxnzc5mzk0ntyylcjlehaioje3nzkzotu0njj9.sux60dl34rqaxts6gjs4brrnerypsu3pwkbwmaknici; httponly; max-age=900; path=/; samesite=lax
+E   assert 'secure' in 'access_token=eyjhbgcioijiuzi1niisinr5cci6ikpxvcj9.eyjzdwiioiixiiwiawf0ijoxnzc5mzk0ntyylcjlehaioje3nzkzotu0njj9.sux60dl34rqaxts6gjs4brrnerypsu3pwkbwmaknici; httponly; max-age=900; path=/; samesite=lax'
+__ TestExposicaoDeDadosDePedido.test_resposta_de_pedido_nao_expoe_usuario_id __
+tests\security\test_exposicao_dados.py:45: in test_resposta_de_pedido_nao_expoe_usuario_id
+    assert corpo.get("usuario_id") is None, (
+E   AssertionError: Pedido expõe usuario_id interno: 1
+E   assert 1 is None
+E    +  where 1 = <built-in method get of dict object at 0x000001ADE50BB940>('usuario_id')
+E    +    where <built-in method get of dict object at 0x000001ADE50BB940> = {'criado_em': '2026-05-21T20:08:58.711750', 'id': 1, 'itens': [{'nome_produto': 'Notebook Dell Inspiron', 'preco_unitario': 3000.0, 'produto_id': 1, 'quantidade': 1}, {'nome_produto': 'Teclado Mecânico Logitech', 'preco_unitario': 500.0, 'produto_id': 2, 'quantidade': 1}], 'status': 'aprovado', ...}.get
+_ TestEnumeracaoEHeaders.test_resposta_deve_ter_cabecalho_x_content_type_options _
+tests\security\test_hardening_entrada.py:101: in test_resposta_deve_ter_cabecalho_x_content_type_options
+    assert "x-content-type-options" in resposta.headers, (
+E   AssertionError: Cabeçalhos de segurança ausentes: ['content-length', 'content-type']
+E   assert 'x-content-type-options' in Headers({'content-length': '4931', 'content-type': 'text/html; charset=utf-8'})
+E    +  where Headers({'content-length': '4931', 'content-type': 'text/html; charset=utf-8'}) = <Response [200 OK]>.headers
+_ TestValidacaoDeDescontoNoDominio.test_desconto_acima_de_100_deve_ser_rejeitado _
+tests\security\test_manipulacao_preco.py:48: in test_desconto_acima_de_100_deve_ser_rejeitado
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ TestValidacaoDeDescontoNoDominio.test_desconto_negativo_deve_ser_rejeitado __
+tests\security\test_manipulacao_preco.py:61: in test_desconto_negativo_deve_ser_rejeitado
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ TestValidacaoDeDescontoNoDominio.test_desconto_de_100_nao_deve_zerar_compra_sem_validacao _
+tests\security\test_manipulacao_preco.py:76: in test_desconto_de_100_nao_deve_zerar_compra_sem_validacao
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE <class 'ValueError'>
+_ TestManipulacaoDeDescontoViaAPI.test_endpoint_total_rejeita_desconto_acima_de_100 _
+tests\security\test_manipulacao_preco.py:111: in test_endpoint_total_rejeita_desconto_acima_de_100
+    assert resposta.status_code >= 400, (
+E   AssertionError: Desconto de 150% foi aceito; total retornado={'total_sem_desconto': 3000.0, 'desconto_percentual': 150.0, 'valor_desconto': 4500.0, 'total_com_desconto': -1500.0}
+E   assert 200 >= 400
+E    +  where 200 = <Response [200 OK]>.status_code
+__ TestProtecaoContraForcaBruta.test_login_deve_limitar_tentativas_repetidas __
+tests\security\test_rate_limit.py:52: in test_login_deve_limitar_tentativas_repetidas
+    assert 429 in codigos, (
+E   AssertionError: Login não aplica rate limit; 12 tentativas retornaram {401}
+E   assert 429 in [401, 401, 401, 401, 401, 401, ...]
+============================== warnings summary ===============================
+tests/security/test_autenticacao_jwt.py: 2 warnings
+tests/security/test_controle_de_acesso.py: 3 warnings
+tests/security/test_cookie_sessao.py: 3 warnings
+tests/security/test_exposicao_dados.py: 1 warning
+tests/security/test_manipulacao_preco.py: 1 warning
+  C:\Users\Vini\OneDrive - SempreUniNassau\Área de Trabalho\P0912_ECOMMERCE Araujo\P0912_ECOMMERCE\.venv\Lib\site-packages\jwt\api_jwt.py:147: InsecureKeyLengthWarning: The HMAC key is 6 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/security/test_autenticacao_jwt.py::TestValidacaoDeToken::test_token_forjado_com_outro_segredo_e_rejeitado
+  C:\Users\Vini\OneDrive - SempreUniNassau\Área de Trabalho\P0912_ECOMMERCE Araujo\P0912_ECOMMERCE\.venv\Lib\site-packages\jwt\api_jwt.py:147: InsecureKeyLengthWarning: The HMAC key is 28 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    return self._jws.encode(
+
+tests/security/test_autenticacao_jwt.py::TestValidacaoDeToken::test_token_forjado_com_outro_segredo_e_rejeitado
+tests/security/test_autenticacao_jwt.py::TestForcaDoSegredoJWT::test_token_forjado_com_segredo_default_nao_e_aceito
+tests/security/test_controle_de_acesso.py::TestControleDeAcessoPedidos::test_listar_pedidos_retorna_apenas_do_proprio_usuario
+tests/security/test_controle_de_acesso.py::TestControleDeAcessoPedidos::test_consultar_pedido_proprio_funciona
+tests/security/test_controle_de_acesso.py::TestControleDeAcessoPedidos::test_consultar_pedido_de_outro_usuario_deve_retornar_404
+tests/security/test_exposicao_dados.py::TestExposicaoDeDadosDePedido::test_resposta_de_pedido_nao_expoe_usuario_id
+tests/security/test_manipulacao_preco.py::TestManipulacaoDeDescontoViaAPI::test_endpoint_total_rejeita_desconto_acima_de_100
+  C:\Users\Vini\OneDrive - SempreUniNassau\Área de Trabalho\P0912_ECOMMERCE Araujo\P0912_ECOMMERCE\.venv\Lib\site-packages\jwt\api_jwt.py:365: InsecureKeyLengthWarning: The HMAC key is 6 bytes long, which is below the minimum recommended length of 32 bytes for SHA256. See RFC 7518 Section 3.2.
+    decoded = self.decode_complete(
+
+tests/security/test_hardening_entrada.py::TestResistenciaAInjecao::test_login_resiste_a_sql_injection
+tests/security/test_hardening_entrada.py::TestResistenciaAInjecao::test_entrada_com_script_nao_e_refletida
+  C:\Users\Vini\OneDrive - SempreUniNassau\Área de Trabalho\P0912_ECOMMERCE Araujo\P0912_ECOMMERCE\.venv\Lib\site-packages\starlette\_exception_handler.py:59: DeprecationWarning: 'HTTP_422_UNPROCESSABLE_ENTITY' is deprecated. Use 'HTTP_422_UNPROCESSABLE_CONTENT' instead.
+    response = await handler(conn, exc)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+FAILED tests/security/test_autenticacao_jwt.py::TestForcaDoSegredoJWT::test_segredo_jwt_nao_deve_ser_valor_fraco
+FAILED tests/security/test_autenticacao_jwt.py::TestForcaDoSegredoJWT::test_token_forjado_com_segredo_default_nao_e_aceito
+FAILED tests/security/test_controle_de_acesso.py::TestControleDeAcessoPedidos::test_consultar_pedido_de_outro_usuario_deve_retornar_404
+FAILED tests/security/test_cookie_sessao.py::TestSegurancaDoCookieDeSessao::test_cookie_deve_ter_flag_secure
+FAILED tests/security/test_exposicao_dados.py::TestExposicaoDeDadosDePedido::test_resposta_de_pedido_nao_expoe_usuario_id
+FAILED tests/security/test_hardening_entrada.py::TestEnumeracaoEHeaders::test_resposta_deve_ter_cabecalho_x_content_type_options
+FAILED tests/security/test_manipulacao_preco.py::TestValidacaoDeDescontoNoDominio::test_desconto_acima_de_100_deve_ser_rejeitado
+FAILED tests/security/test_manipulacao_preco.py::TestValidacaoDeDescontoNoDominio::test_desconto_negativo_deve_ser_rejeitado
+FAILED tests/security/test_manipulacao_preco.py::TestValidacaoDeDescontoNoDominio::test_desconto_de_100_nao_deve_zerar_compra_sem_validacao
+FAILED tests/security/test_manipulacao_preco.py::TestManipulacaoDeDescontoViaAPI::test_endpoint_total_rejeita_desconto_acima_de_100
+FAILED tests/security/test_rate_limit.py::TestProtecaoContraForcaBruta::test_login_deve_limitar_tentativas_repetidas
+================= 11 failed, 17 passed, 20 warnings in 6.55s ==================
